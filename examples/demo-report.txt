@@ -1,0 +1,12 @@
+envclerk 1.0.0 - environment contract audit
+root: <demo-project>
+scanned: 3 python file(s); declarations: .env.example (7 keys); used: 7 keys
+
+MEDIUM
+  [EC-001] undeclared-env  app/worker.py:7  FEATURE_FLAGS  referenced 1 time(s) in 1 file(s); not declared in .env.example
+LOW
+  [EC-002] stale-declaration  .env.example:11  OLD_MODE  declared but never referenced in scanned code
+  [EC-003] dynamic-env-access  app/legacy.py:4  non-literal key (variable 'feature') passed to environ.get; cannot be resolved statically
+
+summary: 0 high, 1 medium, 2 low
+gate (min-severity: medium): FAIL

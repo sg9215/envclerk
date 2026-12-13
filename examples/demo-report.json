@@ -1,0 +1,58 @@
+{
+  "tool": "envclerk",
+  "version": "1.0.0",
+  "root": "<demo-project>",
+  "scan": {
+    "py_files": 3,
+    "declaration_file": ".env.example",
+    "declared_keys": 7,
+    "used_keys": 7,
+    "partial": false,
+    "root_readable": true,
+    "syntax_skips": 0
+  },
+  "gate": {
+    "min_severity": "medium",
+    "pass": false
+  },
+  "summary": {
+    "findings": 3,
+    "by_severity": {
+      "high": 0,
+      "medium": 1,
+      "low": 2
+    },
+    "by_code": {
+      "EC-001": 1,
+      "EC-002": 1,
+      "EC-003": 1
+    }
+  },
+  "findings": [
+    {
+      "code": "EC-001",
+      "severity": "medium",
+      "file": "app/worker.py",
+      "line": 7,
+      "key": "FEATURE_FLAGS",
+      "detail": "referenced 1 time(s) in 1 file(s); not declared in .env.example"
+    },
+    {
+      "code": "EC-002",
+      "severity": "low",
+      "file": ".env.example",
+      "line": 11,
+      "key": "OLD_MODE",
+      "detail": "declared but never referenced in scanned code"
+    },
+    {
+      "code": "EC-003",
+      "severity": "low",
+      "file": "app/legacy.py",
+      "line": 4,
+      "key": null,
+      "detail": "non-literal key (variable 'feature') passed to environ.get; cannot be resolved statically"
+    }
+  ],
+  "notes": []
+}
