@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies (dev only)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Run test suite (offline, no network, no accounts)
+        run: python -m pytest tests/ -q
+      - name: Engine self-check
+        run: python scripts/envclerk.py selfcheck
+      - name: Demo pipeline smoke test
+        run: python scripts/envclerk.py demo --out demo-output
+      - name: Verify demo reports exist
+        run: |
+          test -s demo-output/demo-report.txt
+          test -s demo-output/demo-report.json
+      - name: Self-audit (envclerk scans its own repo - must stay clean)
+        run: python scripts/envclerk.py scan . --min-severity medium
