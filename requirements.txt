@@ -1,0 +1,3 @@
+# envclerk has ZERO runtime dependencies.
+# The engine (scripts/envclerk.py) uses the Python 3.10+ standard library only.
+# Keep this file as documentation; nothing needs to be installed.
